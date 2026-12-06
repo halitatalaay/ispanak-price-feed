@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "currency": "TRY",
-  "updatedAt": "2026-12-06T16:27:45Z",
+  "updatedAt": "2026-12-06T16:45:57Z",
   "items": [
     {
       "productKey": "nohut_1kg",
@@ -17,25 +17,25 @@
       "region": null,
       "observedAt": "2026-12-06T16:27:34Z",
       "sourceUrl": "https://www.bim.com.tr/aktuel-urunler/nohut-1-12/aktuel.aspx",
-      "availability": "page_price_visible",
+      "availability": "stale_last_success",
       "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
     },
     {
       "productKey": "nohut_1kg",
       "retailer": "ŞOK",
       "sourceId": "sok_nohut_1kg",
-      "name": "Anadolu Mutfağı Nohut",
-      "matchedName": "anadolu mutfağı nohut 1 kg",
+      "name": "Anadolu Mutfağı",
+      "matchedName": "anadolu mutfağı nohut",
       "quantity": "1 kg",
       "regularPrice": 52.9,
       "displayedPrice": 52.9,
       "loyaltyPrice": null,
       "currency": "TRY",
       "region": null,
-      "observedAt": "2026-12-06T16:27:36Z",
+      "observedAt": "2026-12-06T16:45:48Z",
       "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-nohut-1-kg-p-9054",
       "availability": "page_price_visible",
-      "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
+      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
     },
     {
       "productKey": "nohut_1kg",
@@ -68,7 +68,7 @@
       "region": "Migroskop kampanya kataloğu; standart Sanal Market sepetiyle aynı olduğu varsayılmaz",
       "observedAt": "2026-12-06T16:27:42Z",
       "sourceUrl": "https://migroskop.migros.com.tr/migroskop",
-      "availability": "page_price_visible",
+      "availability": "stale_last_success",
       "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
     }
   ],
@@ -76,53 +76,51 @@
     {
       "sourceId": "bim_nohut_1kg",
       "retailer": "BİM",
-      "status": "ok",
-      "checkedAt": "2026-12-06T16:27:34Z"
+      "status": "failed",
+      "message": "Aynı ürün alanında 35 farklı fiyat bulundu; otomatik seçim güvenli değil.",
+      "checkedAt": "2026-12-06T16:45:46Z"
     },
     {
       "sourceId": "sok_nohut_1kg",
       "retailer": "ŞOK",
       "status": "ok",
-      "checkedAt": "2026-12-06T16:27:36Z"
+      "checkedAt": "2026-12-06T16:45:48Z"
     },
     {
       "sourceId": "carrefour_nohut_1kg",
       "retailer": "CarrefourSA",
       "status": "failed",
       "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/carrefour-nohut-1-kg-p-30464709",
-      "checkedAt": "2026-12-06T16:27:37Z"
+      "checkedAt": "2026-12-06T16:45:50Z"
     },
     {
       "sourceId": "migroskop_reis_nohut_1kg",
-      "retailer": "Migros",
-      "status": "ok",
-      "checkedAt": "2026-12-06T16:27:42Z"
+      "retailer": "Migros / Migroskop",
+      "status": "failed",
+      "message": "Aynı ürün alanında 14 farklı fiyat bulundu; otomatik seçim güvenli değil.",
+      "checkedAt": "2026-12-06T16:45:54Z"
     },
     {
       "sourceId": "yemeksepeti_koop_nohut_1kg",
       "retailer": "Yemeksepeti / KOOP Market",
       "status": "failed",
       "message": "403 Client Error: Forbidden for url: https://www.yemeksepeti.com/shop/z1xy/koop-market-z1xy/category/8b9cf634-8c29-465f-9bc0-d998c09d088c",
-      "checkedAt": "2026-12-06T16:27:44Z"
+      "checkedAt": "2026-12-06T16:45:56Z"
     }
   ],
   "notConfigured": [
     {
       "retailer": "A101",
-      "reason": "Bu sürümde sabit, herkese açık ürün-fiyat sayfası doğrulanamadı."
+      "reason": "Bu sürümde sabit ve herkese açık ürün-fiyat sayfası doğrulanmadı."
     },
     {
       "retailer": "Getir",
-      "reason": "Ürün/fiyat listesi teslimat adresi ve uygulama bağlamına göre sunuluyor."
+      "reason": "Ürün ve fiyat listesi teslimat adresine/uygulama bağlamına göre sunuluyor."
     },
     {
       "retailer": "Trendyol Hızlı Market",
-      "reason": "Market ve ürün fiyatı seçilen teslimat bölgesine bağlı; genel sayfa ürün sepeti fiyatı vermiyor."
-    },
-    {
-      "retailer": "Yemeksepeti Market (diğer mağazalar)",
-      "reason": "Her mağaza için ayrı, herkese açık mağaza ve kategori sayfası gerekir."
+      "reason": "Market ve fiyat listesi teslimat bölgesine bağlı; kararlı genel ürün sayfası doğrulanmadı."
     }
   ],
-  "disclaimer": "Fiyatlar herkese açık ürün sayfalarından okunur; mağaza, bölge, kampanya ve üyelik koşullarına göre farklılık gösterebilir. availability=stale_last_success olan kayıtlar yeni fiyat değildir."
+  "disclaimer": "Yalnızca ürün adı, miktarı ve fiyatı aynı ürün bölümünde doğrulanan kayıtlar güncel sayılır. availability=stale_last_success olan kayıtlar eski fiyatlardır."
 }
