@@ -213,7 +213,7 @@ def discover_sitemap_urls(*documents: str) -> list[str]:
     """Extract same-domain sitemap URLs advertised by robots.txt or sitemap indexes."""
     urls: set[str] = set()
     for document in documents:
-        for match in re.findall(r"(?im)^\\s*sitemap:\\s*(https?://\\S+)", document):
+        for match in re.findall(r"(?im)^\s*sitemap:\s*(https?://\S+)", document):
             absolute = urljoin(BASE_URL, match.strip())
             if urlparse(absolute).netloc == "neredeucuz.com.tr":
                 urls.add(absolute)
