@@ -34,7 +34,9 @@ class NeredeucuzParserTests(unittest.TestCase):
         assert "https://neredeucuz.com.tr/kategori/et-tavuk-balik" in categories
 
     def test_discover_sitemap_from_robots_txt(self):
-        robots = "User-agent: *\\nDisallow: /admin\\nSitemap: https://neredeucuz.com.tr/sitemap.xml"
+        robots = """User-agent: *
+Disallow: /admin
+Sitemap: https://neredeucuz.com.tr/sitemap.xml"""
         assert discover_sitemap_urls(robots) == ["https://neredeucuz.com.tr/sitemap.xml"]
 
     def test_parse_bim_makarna_page(self):
