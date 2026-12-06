@@ -5124,9 +5124,13 @@ class _MarketCompareScreenState extends State<MarketCompareScreen> {
                   final String needed = basketLinesByProduct[productKey]!
                       .map((line) => '${line.key}: ${_formatBasketLine(line.value)}')
                       .join(' · ');
+                  final String availableDetails = available.map((String retailer) {
+                    final _MarketFeedPrice item = byRetailer[retailer]![productKey]!;
+                    return '$retailer ${formatTl(item.price!)} / ${item.quantity}';
+                  }).join(' · ');
                   final String status = available.isEmpty
                       ? 'Hiçbir markette güncel fiyat bulunamadı.'
-                      : '${available.length}/${comparisonRetailers.length} markette fiyat var. Eksik: ${missing.join(', ')}.';
+                      : '${available.length}/${comparisonRetailers.length} markette fiyat var: $availableDetails. Eksik: ${missing.join(', ')}.';
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 7),
                     child: Row(
