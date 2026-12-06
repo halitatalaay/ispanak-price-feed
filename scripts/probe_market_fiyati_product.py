@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only test for the public Market Fiyati product-identity endpoint.
-
-Uses the exact product ID, coordinates, and 60 depot IDs copied from the
-browser's observed request. It prints JSON and never writes prices.json.
-"""
+"""Read-only test for a Market Fiyati product across observed depots."""
 from __future__ import annotations
 
 import json
@@ -17,7 +13,7 @@ URL = "https://api.marketfiyati.org.tr/api/v2/searchByIdentity"
 TIMEOUT = 25
 
 PAYLOAD: dict[str, Any] = {
-    "identity": "1T9S",
+    "identity": "0YT7",
     "identityType": "id",
     "pages": 0,
     "size": 1,
@@ -46,8 +42,9 @@ PAYLOAD: dict[str, Any] = {
 
 def main() -> int:
     try:
+        print("Ürün kimliği:", PAYLOAD["identity"])
         print("Gönderilen şube kodu:", len(PAYLOAD["depots"]))
-        print("Market başına istenen şube:", dict(Counter(x.split("-", 1)[0] for x in PAYLOAD["depots"])))
+        print("Market başına şube:", dict(Counter(x.split("-", 1)[0] for x in PAYLOAD["depots"])))
         response = requests.post(
             URL,
             json=PAYLOAD,
@@ -70,7 +67,6 @@ def main() -> int:
 
         print("\n--- JSON RESPONSE ---")
         print(json.dumps(data, ensure_ascii=False, indent=2))
-
         products = data.get("content", []) if isinstance(data, dict) else []
         records = [
             item
