@@ -365,6 +365,7 @@ def run_crawler() -> dict[str, Any]:
 
     # Only crawl category URLs actually linked by the source. Guessed slugs
     # create noisy 404s and do not prove that a category exists.
+    category_urls = set(discover_category_pages(home_html, catalogue_html))
     category_documents: list[str] = []
     for category_url in category_urls:
         try:
