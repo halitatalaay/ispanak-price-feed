@@ -4,7 +4,7 @@ Bu depo, ıspanak Flutter uygulamasına doğrulanmış kaynak fiyat kayıtları 
 
 ## Kaynak ve mevcut kapsam
 
-Veri sağlayıcısı Neredeucuz'dur. Neredeucuz, kendi metodoloji sayfasında fiyatları Sanayi ve Teknoloji Bakanlığı ile TÜBİTAK'ın Market Fiyatı platformunun kamuya açık servisinden derlediğini, ürün ve il referans görüntülerini her gün 06:30'da (Türkiye saati) yenilediğini bildiriyor: https://neredeucuz.com.tr/metodoloji
+Veri sağlayıcısı Neredeucuz'dur. Neredeucuz, kendi metodoloji sayfasında fiyatları Sanayi ve Teknoloji Bakanlığı ile TÜBİTAK'ın Market Fiyatı platformunun kamuya açık servisinden derlediğini, ürün ve il referans görüntülerini her gün 06:30'da (Türkiye saati) yenilediğini bildiriyor: https://neredeucuz.com.tr/metodoloji. Resmî Market Fiyatı sitesi ise 7 zincirde 50.000'den fazla üründen söz ediyor ve adres/harita noktası, 1–20 km mesafe ve seçilen yakın şubeler üzerinden şube bazlı karşılaştırma sunduğunu açıklıyor: https://marketfiyati.org.tr/.
 
 Bu depodaki okuyucu Neredeucuz'un herkese açık `/fiyat` ürün bağlantılarını ve ürün-market sayfalarını okur. **Bu, sağlayıcının tüm ürün kataloğu değildir.** Kodda güvenlik sınırları olarak en fazla 100 ürün sayfası ve 700 market sayfası taranır. Depoya son kaydedilmiş veri görüntüsünde `catalogueProducts` alanı 58'dir; sonraki başarılı çalıştırmalarda sayı değişebilir.
 
@@ -14,7 +14,7 @@ Desteklenen zincirler: BİM, A101, ŞOK, Migros, CarrefourSA, Hakmar ve Tarım K
 
 Şu anki `data/prices.json` **Türkiye geneli günlük zincir referans fiyatlarını** içerir. İl, ilçe veya tekil şube fiyatı değildir. Kullanıcı uygulamada il/ilçe seçse bile bu akış kendi başına o ilçedeki şube fiyatına dönüşmez. Uygulama bu verileri ilçe bazlı canlı fiyat gibi göstermemelidir.
 
-İlçe bazlı karşılaştırma için seçilen il/ilçe koordinatlarını gerçek şube keşfi ve o şubelerin ürün fiyatı sorgusuna bağlayan, yanıt biçimi ve kullanım koşulları doğrulanmış ayrı bir sağlayıcı entegrasyonu gerekir. Bu depoda henüz böyle bir entegrasyon bulunmuyor. Resmî olmayan API tarifleri doğrulanmış resmî dokümantasyon veya kullanım izni sayılmaz.
+İlçe bazlı karşılaştırma için önce kullanıcının seçtiği il ve ilçenin temsilî harita noktası belirlenmeli; ardından bu nokta ve seçilen mesafe ile yakın şubeler keşfedilmeli, kullanıcı/uygulama karşılaştırmaya dahil edilecek şubeleri seçmeli ve ürün fiyatları yalnızca bu şubelerden sorgulanmalıdır. İlçe merkezi koordinatı bir referans noktasıdır; ilçedeki her şubeyi kapsadığı garanti değildir. Resmî sitenin arayüzü bu tür adres/harita noktası ve mesafe seçimini destekler. Ancak bu depodaki Python okuyucu bu akışı henüz uygulamaz. Resmî olmayan API tarifleri doğrulanmış resmî dokümantasyon veya kullanım izni sayılmaz; API istemcisi eklemeden önce istek/yanıt biçimleri ve kullanım koşulları bağımsız olarak doğrulanmalıdır.
 
 ## Fiyat alanları ve güvenli gösterim
 
