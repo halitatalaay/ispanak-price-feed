@@ -387,10 +387,12 @@ def run_crawler() -> dict[str, Any]:
     # Ana sayfanın popüler fiyat bağlantılarını ayrıca dene; bunlar katalog HTML'sinde
     # her zaman görünmeyebiliyor. Yalnızca sayfa gerçekten erişilebiliyorsa kayda girer.
     known_product_slugs = (
-        "yumurta", "tavuk", "peynir", "sut", "domates", "patates",
-        "sogan", "havuc", "pirinc", "bulgur", "makarna", "nohut",
-        "kuru-fasulye", "mercimek", "limon", "muz", "elma",
-        "zeytin", "tereyagi", "aycicek-yagi", "zeytinyagi",
+        "yumurta", "tavuk", "tavuk-gogsu", "tavuk-fileto", "peynir", "sut",
+        "domates", "patates", "sogan", "havuc", "pirinc", "bulgur",
+        "makarna", "nohut", "kuru-fasulye", "mercimek", "limon", "muz",
+        "elma", "zeytin", "tereyagi", "aycicek-yagi", "zeytinyagi",
+        "barbunya", "somon", "yesil-biber", "patlican", "kabak",
+        "maydanoz", "dereotu", "tarhana", "piras", "enginar", "yufka",
     )
     product_map = dict(products)
     for slug in known_product_slugs:
