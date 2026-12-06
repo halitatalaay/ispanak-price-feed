@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "currency": "TRY",
-  "updatedAt": "2026-12-06T16:45:57Z",
+  "updatedAt": "2026-12-06T16:58:18Z",
   "items": [
     {
       "productKey": "nohut_1kg",
@@ -32,7 +32,7 @@
       "loyaltyPrice": null,
       "currency": "TRY",
       "region": null,
-      "observedAt": "2026-12-06T16:45:48Z",
+      "observedAt": "2026-12-06T16:58:08Z",
       "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-nohut-1-kg-p-9054",
       "availability": "page_price_visible",
       "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
@@ -78,34 +78,34 @@
       "retailer": "BİM",
       "status": "failed",
       "message": "Aynı ürün alanında 35 farklı fiyat bulundu; otomatik seçim güvenli değil.",
-      "checkedAt": "2026-12-06T16:45:46Z"
+      "checkedAt": "2026-12-06T16:58:06Z"
     },
     {
       "sourceId": "sok_nohut_1kg",
       "retailer": "ŞOK",
       "status": "ok",
-      "checkedAt": "2026-12-06T16:45:48Z"
+      "checkedAt": "2026-12-06T16:58:08Z"
     },
     {
       "sourceId": "carrefour_nohut_1kg",
       "retailer": "CarrefourSA",
       "status": "failed",
       "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/carrefour-nohut-1-kg-p-30464709",
-      "checkedAt": "2026-12-06T16:45:50Z"
+      "checkedAt": "2026-12-06T16:58:10Z"
     },
     {
       "sourceId": "migroskop_reis_nohut_1kg",
       "retailer": "Migros / Migroskop",
       "status": "failed",
       "message": "Aynı ürün alanında 14 farklı fiyat bulundu; otomatik seçim güvenli değil.",
-      "checkedAt": "2026-12-06T16:45:54Z"
+      "checkedAt": "2026-12-06T16:58:15Z"
     },
     {
       "sourceId": "yemeksepeti_koop_nohut_1kg",
       "retailer": "Yemeksepeti / KOOP Market",
       "status": "failed",
       "message": "403 Client Error: Forbidden for url: https://www.yemeksepeti.com/shop/z1xy/koop-market-z1xy/category/8b9cf634-8c29-465f-9bc0-d998c09d088c",
-      "checkedAt": "2026-12-06T16:45:56Z"
+      "checkedAt": "2026-12-06T16:58:16Z"
     }
   ],
   "notConfigured": [
