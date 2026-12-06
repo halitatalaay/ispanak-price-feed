@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "prices.json"
@@ -198,10 +199,15 @@ def discover_category_pages(*documents: str) -> list[str]:
             if match and match.group(1) not in {"kategori", "tum"}:
                 categories.add(absolute.rstrip("/"))
 
-        # Sitemap XML stores URLs in <loc> elements rather than <a href>.
-        xml = BeautifulSoup(document, "html.parser")
-        for loc in xml.find_all("loc"):
-            absolute = urljoin(BASE_URL, loc.get_text(strip=True))
+        # Parse XML sitemaps with the standard library (no lxml dependency).
+        try:
+            root = ElementTree.fromstring(document)
+        except ElementTree.ParseError:
+            continue
+        for loc in root.iter():
+            if loc.tag.rsplit("}", 1)[-1].lower() != "loc" or not loc.text:
+                continue
+            absolute = urljoin(BASE_URL, loc.text.strip())
             parsed = urlparse(absolute)
             if parsed.netloc != "neredeucuz.com.tr":
                 continue
@@ -219,9 +225,14 @@ def discover_sitemap_urls(*documents: str) -> list[str]:
             absolute = urljoin(BASE_URL, match.strip())
             if urlparse(absolute).netloc == "neredeucuz.com.tr":
                 urls.add(absolute)
-        xml = BeautifulSoup(document, "html.parser")
-        for loc in xml.find_all("loc"):
-            absolute = urljoin(BASE_URL, loc.get_text(strip=True))
+        try:
+            root = ElementTree.fromstring(document)
+        except ElementTree.ParseError:
+            continue
+        for loc in root.iter():
+            if loc.tag.rsplit("}", 1)[-1].lower() != "loc" or not loc.text:
+                continue
+            absolute = urljoin(BASE_URL, loc.text.strip())
             parsed = urlparse(absolute)
             if parsed.netloc == "neredeucuz.com.tr" and parsed.path.lower().endswith(".xml"):
                 urls.add(absolute)
