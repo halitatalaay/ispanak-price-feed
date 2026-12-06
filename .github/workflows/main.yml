@@ -1,23 +1,23 @@
-
-name: Ispanak Piyasası Fiyat Güncelleme
+name: Ispanak Neredeucuz Fiyat Güncelleme
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 4,10,16 * * *'
+    # Neredeucuz states that its daily reference snapshot refreshes at 06:30 TRT.
+    # Run at 07:15 TRT (04:15 UTC) after that snapshot is published.
+    - cron: '15 4 * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: ispanak-price-reader
+  group: ispanak-neredeucuz-prices
   cancel-in-progress: false
 
 jobs:
   update-prices:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
+    timeout-minutes: 15
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
@@ -33,19 +33,20 @@ jobs:
       - name: Gerekli paketleri yükle
         run: pip install -r requirements.txt
 
-      - name: Market fiyatlarını kontrol et
+      - name: Fiyat okuyucu testlerini çalıştır
+        run: python -m unittest discover -s tests -v
+
+      - name: Neredeucuz ürün-market sayfalarını oku
         run: python scripts/fetch_prices.py
 
-      - name: Güncel fiyatları kaydet
+      - name: Fiyat dosyasını kaydet
         run: |
           if git diff --quiet -- data/prices.json; then
-            echo "Fiyatlarda değişiklik yok."
+            echo "Fiyat verisinde değişiklik yok."
             exit 0
           fi
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add data/prices.json
-          git commit -m "Market fiyatlarını güncelle"
+          git commit -m "Neredeucuz günlük market fiyatlarını güncelle"
           git push origin HEAD:main
