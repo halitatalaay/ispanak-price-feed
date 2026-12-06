@@ -31,8 +31,8 @@ USER_AGENT = "IspanakPriceReader/1.1 (public product-page reader)"
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 log = logging.getLogger("ispanak-prices")
 
-# First version deliberately monitors only one comparable test product:
-# chickpeas, 1 kg. Add more products only with product-specific public URLs.
+# Initial multi-product coverage: chickpeas, red lentils, rice, pasta and yogurt.
+# Add new products only with product-specific public URLs and exact package sizes.
 SOURCES = [
     {
         "retailer": "BİM",
@@ -81,8 +81,56 @@ SOURCES = [
         "product_key": "nohut_1kg",
         "target_terms": ["tarım kredi", "nohut"],
         "quantity_terms": ["1 kg", "1000 g", "1000gr"],
+        "quantity": "1 kg",
         "parser": "product_context",
         "region": "Mağaza ve teslimat bölgesine göre değişebilir.",
+    },
+    # İlk genişletme: ŞOK'un ürün bazlı herkese açık sayfaları.
+    # Her kayıt yalnızca kendi ürün başlığı + paket miktarı + fiyatı aynı
+    # ürün bağlamında bulunursa güncel olarak yayınlanır.
+    {
+        "retailer": "ŞOK",
+        "source_id": "sok_kirmizi_mercimek_1kg",
+        "url": "https://www.sokmarket.com.tr/anadolu-mutfagi-kirmizi-mercimek-1000-g-p-9055",
+        "product_key": "kirmizi_mercimek_1kg",
+        "target_terms": ["kırmızı mercimek"],
+        "quantity_terms": ["1000 g", "1 kg"],
+        "quantity": "1 kg",
+        "parser": "product_context",
+        "region": None,
+    },
+    {
+        "retailer": "ŞOK",
+        "source_id": "sok_pirinc_1kg",
+        "url": "https://www.sokmarket.com.tr/anadolu-mutfagi-yerli-pilavlik-pirinc-1-kg-p-1366",
+        "product_key": "pirinc_1kg",
+        "target_terms": ["anadolu mutfağı", "pirinç"],
+        "quantity_terms": ["1000 g", "1 kg"],
+        "quantity": "1 kg",
+        "parser": "product_context",
+        "region": None,
+    },
+    {
+        "retailer": "ŞOK",
+        "source_id": "sok_makarna_500g",
+        "url": "https://www.sokmarket.com.tr/filiz-makarna-spaghetti-500-g-p-4845",
+        "product_key": "makarna_500g",
+        "target_terms": ["filiz", "makarna", "spaghetti"],
+        "quantity_terms": ["500 g", "500gr"],
+        "quantity": "500 g",
+        "parser": "product_context",
+        "region": None,
+    },
+    {
+        "retailer": "ŞOK",
+        "source_id": "sok_yogurt_1500g",
+        "url": "https://www.sokmarket.com.tr/mis-yogurt-tam-yagli-homojenize-1500-g-p-5902",
+        "product_key": "yogurt_1500g",
+        "target_terms": ["mis", "yoğurt"],
+        "quantity_terms": ["1500 g", "1.5 kg", "1,5 kg"],
+        "quantity": "1500 g",
+        "parser": "product_context",
+        "region": None,
     },
 ]
 
@@ -251,7 +299,7 @@ def make_record(source: dict[str, Any], soup: BeautifulSoup) -> dict[str, Any]:
         "sourceId": source["source_id"],
         "name": title,
         "matchedName": " ".join(source["target_terms"]),
-        "quantity": "1 kg",
+        "quantity": source.get("quantity", "1 kg"),
         "regularPrice": round(regular, 2),
         "displayedPrice": round(displayed, 2),
         "loyaltyPrice": round(loyalty, 2) if loyalty is not None else None,
