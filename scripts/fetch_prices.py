@@ -175,8 +175,10 @@ def get_page(session: requests.Session, url: str) -> tuple[int, str]:
     if len(response.content) > MAX_BYTES:
         raise ValueError("Sayfa 5 MB sınırını aşıyor.")
     content_type = response.headers.get("Content-Type", "").lower()
-    if response.status_code == 200 and "html" not in content_type and "text" not in content_type:
-        raise ValueError(f"HTML sayfası bekleniyordu; Content-Type={content_type!r}")
+    if response.status_code == 200 and not any(
+        kind in content_type for kind in ("html", "text", "xml")
+    ):
+        raise ValueError(f"HTML/XML sayfası bekleniyordu; Content-Type={content_type!r}")
     response.encoding = response.apparent_encoding or response.encoding
     time.sleep(REQUEST_DELAY_SECONDS)
     return response.status_code, response.text
