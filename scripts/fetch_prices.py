@@ -197,7 +197,7 @@ def discover_category_pages(*documents: str) -> list[str]:
                 categories.add(absolute.rstrip("/"))
 
         # Sitemap XML stores URLs in <loc> elements rather than <a href>.
-        xml = BeautifulSoup(document, "xml")
+        xml = BeautifulSoup(document, "html.parser")
         for loc in xml.find_all("loc"):
             absolute = urljoin(BASE_URL, loc.get_text(strip=True))
             parsed = urlparse(absolute)
@@ -217,7 +217,7 @@ def discover_sitemap_urls(*documents: str) -> list[str]:
             absolute = urljoin(BASE_URL, match.strip())
             if urlparse(absolute).netloc == "neredeucuz.com.tr":
                 urls.add(absolute)
-        xml = BeautifulSoup(document, "xml")
+        xml = BeautifulSoup(document, "html.parser")
         for loc in xml.find_all("loc"):
             absolute = urljoin(BASE_URL, loc.get_text(strip=True))
             parsed = urlparse(absolute)
