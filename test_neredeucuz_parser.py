@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from fetch_prices import (  # noqa: E402
     canonical_product_key,
+    discover_category_pages,
     discover_market_pages,
     discover_product_pages,
     parse_market_page,
@@ -137,8 +138,18 @@ class NeredeucuzParserTests(unittest.TestCase):
           <a href='/fiyat/pirinc'>Pirinç</a>
           <a href='/fiyat/mercimek'>Mercimek</a>
         """)
-        products = discover_product_pages(catalogue)
-        assert {slug for slug, _ in products} == {"nohut", "pirinc", "mercimek"}
+        category = page("""
+          <a href='/fiyat/domates'>Domates</a>
+          <a href='/fiyat/limon/'>Limon</a>
+          <a href='/kategori/meyve-sebze'>Kategori</a>
+        """)
+        products = discover_product_pages(catalogue, category)
+        assert {slug for slug, _ in products} == {
+            "nohut", "pirinc", "mercimek", "domates", "limon"
+        }
+        assert discover_category_pages(catalogue, page(
+            "<a href='/kategori/temel-gida'>Temel Gıda</a>"
+        )) == ["https://neredeucuz.com.tr/kategori/temel-gida"]
 
         product_html = page("""
           <h1>Pirinç en ucuz hangi markette?</h1>
