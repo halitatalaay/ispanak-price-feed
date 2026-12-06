@@ -4322,6 +4322,11 @@ String? _productKeyForIngredient(String ingredientName) {
 
   if (normalized.contains('beyaz peynir')) return 'peynir';
   if (normalized.contains('peynir')) return 'peynir';
+  if (normalized.contains('tavuk gogsu') || normalized.contains('tavuk fileto')) return 'tavuk_gogsu';
+  if (normalized.contains('yumurta')) return 'yumurta';
+  if (normalized == 'havuc') return 'havuc';
+  if (normalized.contains('barbunya')) return 'barbunya';
+  if (normalized == 'somon') return 'somon';
   if (normalized.contains('nohut')) return 'nohut_1kg';
   if (normalized.contains('kirmizi mercimek')) return 'kirmizi_mercimek_1kg';
   if (normalized.contains('yesil mercimek')) return null;
@@ -4331,8 +4336,7 @@ String? _productKeyForIngredient(String ingredientName) {
   if (normalized.contains('makarna')) return 'makarna_500g';
   if (normalized.contains('yogurt')) return 'yogurt_1500g';
 
-  // Neredeucuz'un 58 ürünlük kataloğuyla doğrudan örtüşen diğer temel malzemeler.
-  if (normalized.contains('yumurta')) return 'yumurta';
+  // Neredeucuz'un herkese açık ürün/kategori sayfalarındaki diğer temel malzemeler.
   if (normalized.contains('sut')) return 'sut';
   if (normalized.contains('aycicek yagi')) return 'aycicek_yagi';
   if (normalized.contains('zeytinyagi')) return 'zeytinyagi';
