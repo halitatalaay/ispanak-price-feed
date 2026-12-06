@@ -288,6 +288,11 @@ def parse_market_page(
     product_name = " ".join(package.group("name").split()).strip(" .·•")
     if len(product_name) < 4:
         return None
+    # The source's generic /fiyat/tavuk page can currently contain an egg result.
+    # Never publish a semantically unrelated product under the chicken key.
+    normalized_product_name = normalize_text(product_name)
+    if product_slug == "tavuk" and "yumurta" in normalized_product_name:
+        return None
     quantity = quantity_from_name(product_name)
     if not quantity:
         return None
@@ -358,20 +363,8 @@ def run_crawler() -> dict[str, Any]:
     if status != 200:
         raise RuntimeError(f"Neredeucuz ürün kataloğu HTTP {status}; mevcut fiyat dosyası korunacak.")
 
-    # /fiyat is an SEO index, not the entire 50k-product database.
-    category_urls = set(discover_category_pages(home_html, catalogue_html))
-    # Bazı kategori bağlantıları istemci tarafında üretildiği için HTML'de görünmeyebilir.
-    # Ana sayfada yayımlanan sabit, herkese açık kategori yollarını da dene.
-    known_category_slugs = (
-        "temel-gida",
-        "sut-kahvaltilik",
-        "et-tavuk-balik",
-        "meyve-sebze",
-        "icecek",
-        "atistirmalik-tatli",
-        "temizlik-kisisel-bakim",
-    )
-    category_urls.update(f"{BASE_URL}/kategori/{slug}" for slug in known_category_slugs)
+    # Only crawl category URLs actually linked by the source. Guessed slugs
+    # create noisy 404s and do not prove that a category exists.
     category_documents: list[str] = []
     for category_url in category_urls:
         try:
@@ -384,19 +377,10 @@ def run_crawler() -> dict[str, Any]:
             log.warning("Kategori sayfası atlandı (%s): %s", category_url, exc)
 
     products = discover_product_pages(home_html, catalogue_html, *category_documents)
-    # Ana sayfanın popüler fiyat bağlantılarını ayrıca dene; bunlar katalog HTML'sinde
-    # her zaman görünmeyebiliyor. Yalnızca sayfa gerçekten erişilebiliyorsa kayda girer.
-    known_product_slugs = (
-        "yumurta", "tavuk", "tavuk-gogsu", "tavuk-fileto", "peynir", "sut",
-        "domates", "patates", "sogan", "havuc", "pirinc", "bulgur",
-        "makarna", "nohut", "kuru-fasulye", "mercimek", "limon", "muz",
-        "elma", "zeytin", "tereyagi", "aycicek-yagi", "zeytinyagi",
-        "barbunya", "somon", "yesil-biber", "patlican", "kabak",
-        "maydanoz", "dereotu", "tarhana", "piras", "enginar", "yufka",
-    )
+    # Use only product pages discovered from real public links on the home,
+    # catalogue, and category pages. Do not guess /fiyat/{slug} paths: many
+    # plausible Turkish names are not valid source pages (HTTP 404).
     product_map = dict(products)
-    for slug in known_product_slugs:
-        product_map.setdefault(slug, f"{BASE_URL}/fiyat/{slug}")
     products = sorted(product_map.items())
     log.info(
         "Ana sayfa, katalog ve %d kategori sayfasından %d ürün bağlantısı bulundu.",
