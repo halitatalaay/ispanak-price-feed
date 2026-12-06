@@ -189,15 +189,17 @@ def discover_category_pages(*documents: str) -> list[str]:
     """Find category URLs from HTML links and XML sitemap documents."""
     categories: set[str] = set()
     for document in documents:
-        soup = BeautifulSoup(document, "html.parser")
-        for anchor in soup.find_all("a", href=True):
-            absolute = urljoin(BASE_URL, anchor["href"])
-            parsed = urlparse(absolute)
-            if parsed.netloc != "neredeucuz.com.tr":
-                continue
-            match = re.fullmatch(r"/kategori/([^/]+)/?", unquote(parsed.path))
-            if match and match.group(1) not in {"kategori", "tum"}:
-                categories.add(absolute.rstrip("/"))
+        # XML sitemap documents are handled below, not with the HTML parser.
+        if not document.lstrip().startswith("<?xml") and "<urlset" not in document[:500].lower() and "<sitemapindex" not in document[:500].lower():
+            soup = BeautifulSoup(document, "html.parser")
+            for anchor in soup.find_all("a", href=True):
+                absolute = urljoin(BASE_URL, anchor["href"])
+                parsed = urlparse(absolute)
+                if parsed.netloc != "neredeucuz.com.tr":
+                    continue
+                match = re.fullmatch(r"/kategori/([^/]+)/?", unquote(parsed.path))
+                if match and match.group(1) not in {"kategori", "tum"}:
+                    categories.add(absolute.rstrip("/"))
 
         # Parse XML sitemaps with the standard library (no lxml dependency).
         try:
