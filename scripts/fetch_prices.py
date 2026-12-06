@@ -359,7 +359,19 @@ def run_crawler() -> dict[str, Any]:
         raise RuntimeError(f"Neredeucuz ürün kataloğu HTTP {status}; mevcut fiyat dosyası korunacak.")
 
     # /fiyat is an SEO index, not the entire 50k-product database.
-    category_urls = discover_category_pages(home_html, catalogue_html)
+    category_urls = set(discover_category_pages(home_html, catalogue_html))
+    # Bazı kategori bağlantıları istemci tarafında üretildiği için HTML'de görünmeyebilir.
+    # Ana sayfada yayımlanan sabit, herkese açık kategori yollarını da dene.
+    known_category_slugs = (
+        "temel-gida",
+        "sut-kahvaltilik",
+        "et-tavuk-balik",
+        "meyve-sebze",
+        "icecek",
+        "atistirmalik-tatli",
+        "temizlik-kisisel-bakim",
+    )
+    category_urls.update(f"{BASE_URL}/kategori/{slug}" for slug in known_category_slugs)
     category_documents: list[str] = []
     for category_url in category_urls:
         try:
@@ -372,6 +384,18 @@ def run_crawler() -> dict[str, Any]:
             log.warning("Kategori sayfası atlandı (%s): %s", category_url, exc)
 
     products = discover_product_pages(home_html, catalogue_html, *category_documents)
+    # Ana sayfanın popüler fiyat bağlantılarını ayrıca dene; bunlar katalog HTML'sinde
+    # her zaman görünmeyebiliyor. Yalnızca sayfa gerçekten erişilebiliyorsa kayda girer.
+    known_product_slugs = (
+        "yumurta", "tavuk", "peynir", "sut", "domates", "patates",
+        "sogan", "havuc", "pirinc", "bulgur", "makarna", "nohut",
+        "kuru-fasulye", "mercimek", "limon", "muz", "elma",
+        "zeytin", "tereyagi", "aycicek-yagi", "zeytinyagi",
+    )
+    product_map = dict(products)
+    for slug in known_product_slugs:
+        product_map.setdefault(slug, f"{BASE_URL}/fiyat/{slug}")
+    products = sorted(product_map.items())
     log.info(
         "Ana sayfa, katalog ve %d kategori sayfasından %d ürün bağlantısı bulundu.",
         len(category_documents), len(products),
