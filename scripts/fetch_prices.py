@@ -31,8 +31,8 @@ CATALOG_URL = f"{BASE_URL}/fiyat"
 TIMEOUT = 25
 MAX_BYTES = 5 * 1024 * 1024
 REQUEST_DELAY_SECONDS = 0.22
-MAX_PRODUCT_PAGES = 100
-MAX_RETAILER_PAGES = 700
+MAX_PRODUCT_PAGES = 1000
+MAX_RETAILER_PAGES = 7000
 FRESH_DAYS = 3
 USER_AGENT = (
     "IspanakPriceReader/2.0 "
@@ -182,25 +182,47 @@ def get_page(session: requests.Session, url: str) -> tuple[int, str]:
     return response.status_code, response.text
 
 
-def discover_product_pages(html: str) -> list[tuple[str, str]]:
-    soup = BeautifulSoup(html, "html.parser")
+def discover_category_pages(*documents: str) -> list[str]:
+    """Find public category landing pages linked from the home/catalogue pages."""
+    categories: set[str] = set()
+    for html in documents:
+        soup = BeautifulSoup(html, "html.parser")
+        for anchor in soup.find_all("a", href=True):
+            absolute = urljoin(BASE_URL, anchor["href"])
+            parsed = urlparse(absolute)
+            if parsed.netloc != "neredeucuz.com.tr":
+                continue
+            match = re.fullmatch(r"/kategori/([^/]+)/?", unquote(parsed.path))
+            if match and match.group(1) not in {"kategori", "tum"}:
+                categories.add(absolute)
+    return sorted(categories)
+
+
+def discover_product_pages(*documents: str) -> list[tuple[str, str]]:
+    """Collect every public /fiyat/{slug} link found across supplied catalogue pages."""
     products: dict[str, str] = {}
-    for anchor in soup.find_all("a", href=True):
-        absolute = urljoin(BASE_URL, anchor["href"])
-        parsed = urlparse(absolute)
-        match = re.fullmatch(r"/fiyat/([^/]+)/?", unquote(parsed.path))
-        if not match:
-            continue
-        slug = match.group(1)
-        if slug and slug not in {"kategori", "tum"}:
-            products[slug] = absolute
+    for html in documents:
+        soup = BeautifulSoup(html, "html.parser")
+        for anchor in soup.find_all("a", href=True):
+            absolute = urljoin(BASE_URL, anchor["href"])
+            parsed = urlparse(absolute)
+            if parsed.netloc != "neredeucuz.com.tr":
+                continue
+            match = re.fullmatch(r"/fiyat/([^/]+)/?", unquote(parsed.path))
+            if not match:
+                continue
+            slug = match.group(1).strip()
+            if slug and slug not in {"kategori", "tum"}:
+                products[slug] = f"{BASE_URL}/fiyat/{slug}"
     if len(products) < 3:
         raise RuntimeError(
             f"Ürün kataloğundan yeterli ürün yolu okunamadı ({len(products)} bulundu). "
             "Mevcut prices.json korunacak."
         )
     if len(products) > MAX_PRODUCT_PAGES:
-        raise RuntimeError("Ürün yolu sayısı güvenli sınırı aşıyor.")
+        raise RuntimeError(
+            f"Ürün yolu sayısı güvenli sınırı aşıyor ({len(products)} > {MAX_PRODUCT_PAGES})."
+        )
     return sorted(products.items())
 
 
@@ -328,11 +350,33 @@ def previous_key(item: dict[str, Any]) -> tuple[str, str]:
 
 def run_crawler() -> dict[str, Any]:
     session = requests.Session()
+    home_status, home_html = get_page(session, BASE_URL + "/")
+    if home_status != 200:
+        raise RuntimeError(f"Neredeucuz ana sayfası HTTP {home_status}; mevcut fiyat dosyası korunacak.")
+
     status, catalogue_html = get_page(session, CATALOG_URL)
     if status != 200:
         raise RuntimeError(f"Neredeucuz ürün kataloğu HTTP {status}; mevcut fiyat dosyası korunacak.")
-    products = discover_product_pages(catalogue_html)
-    log.info("Katalogdan %d ürün bulundu.", len(products))
+
+    # The /fiyat index is an SEO index, not the entire 50k-product database.
+    # Collect its product links plus links exposed by every public category page.
+    category_urls = discover_category_pages(home_html, catalogue_html)
+    category_documents: list[str] = []
+    for category_url in category_urls:
+        try:
+            category_status, category_html = get_page(session, category_url)
+            if category_status == 200:
+                category_documents.append(category_html)
+            else:
+                log.warning("Kategori sayfası alınamadı (%s): HTTP %s", category_url, category_status)
+        except Exception as exc:
+            log.warning("Kategori sayfası atlandı (%s): %s", category_url, exc)
+
+    products = discover_product_pages(home_html, catalogue_html, *category_documents)
+    log.info(
+        "Ana sayfa, katalog ve %d kategori sayfasından %d ürün bağlantısı bulundu.",
+        len(category_documents), len(products),
+    )
 
     retailer_stats: dict[str, dict[str, Any]] = {
         market_slug: {"retailer": retailer, "pagesChecked": 0, "pagesOk": 0, "productsFound": 0, "errors": 0}
@@ -450,8 +494,9 @@ def main() -> int:
         "currency": "TRY",
         "updatedAt": now_iso(),
         "dataProvider": "Neredeucuz",
-        "dataScope": "Türkiye geneli zincir bazlı günlük referans fiyatları; şube bazlı canlı fiyat değildir.",
+        "dataScope": "Neredeucuz public catalogue/category pages seklinde bulunan Türkiye geneli zincir referans fiyatları; tüm 50.000+ ürün kataloğu veya şube bazlı canlı fiyat değildir.",
         "catalogueProducts": len(result["products"]),
+        "catalogueScope": "Public /fiyat ve /kategori sayfalarında bağlantısı bulunan ürünler; konuma bağlı taze ürünler bu statik taramada garanti edilmez.",
         "marketPagesChecked": result["marketPagesChecked"],
         "items": list(collected.values()),
         "sources": sources,
