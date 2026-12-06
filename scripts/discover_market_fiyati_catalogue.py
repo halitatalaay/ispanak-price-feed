@@ -25,8 +25,8 @@ SEARCH_URL = f"{BASE}/api/v3/searchByCategories"
 LATITUDE = 40.9527367333736
 LONGITUDE = 28.87992697199207
 DISTANCE_KM = 10
-PAGE_SIZE = 24
-MAX_PAGES_PER_CATEGORY = 100
+PAGE_SIZE = 25  # API currently returns at most 25 records, regardless of requested size
+MAX_PAGES_PER_CATEGORY = 800  # 18,662 results require about 747 pages at 25/page
 REQUEST_DELAY = 0.35
 TIMEOUT = 30
 USER_AGENT = "IspanakPriceFeed/1.0 (read-only category catalogue probe)"
@@ -175,8 +175,9 @@ def main() -> int:
                 if len(content) < PAGE_SIZE:
                     break
             else:
-                raise RuntimeError(
-                    f"{category!r}: güvenlik sınırı olan {MAX_PAGES_PER_CATEGORY} sayfaya ulaşıldı."
+                log.warning(
+                    "%s: %d sayfalık güvenlik sınırına ulaşıldı; kategori kısmi olarak kaydedilecek.",
+                    category, MAX_PAGES_PER_CATEGORY,
                 )
             category_stats.append({
                 "category": category,
@@ -191,6 +192,11 @@ def main() -> int:
             "schemaVersion": 1,
             "dataProvider": "Market Fiyati",
             "purpose": "catalogue_discovery_probe_only",
+            "isComplete": all(
+                (stat.get("reportedNumberOfFound") is not None
+                 and stat["recordsReceived"] >= stat["reportedNumberOfFound"])
+                for stat in category_stats
+            ),
             "region": "Bakırköy referans koordinatı; şube adresleri ayrıca doğrulanmadı",
             "coordinates": {"latitude": LATITUDE, "longitude": LONGITUDE},
             "distanceKm": DISTANCE_KM,
@@ -200,9 +206,10 @@ def main() -> int:
             "productCount": len(products_by_id),
             "products": list(products_by_id.values()),
             "warning": (
-                "Tanılama kataloğudur. Fiyatların tüm İstanbul/Bakırköy marketlerini "
-                "kapsadığı veya şubelerin aynı ilçede olduğu garanti edilmez. "
-                "Bu dosya production prices.json değildir."
+                "Tanılama kataloğudur. API bu sorguda sayfa boyutunu 25 kayıtla "
+                "sınırlıyor; kategori sonuçları eksik kalmış olabilir. Fiyatların tüm "
+                "İstanbul/Bakırköy marketlerini kapsadığı veya şubelerin aynı ilçede "
+                "olduğu garanti edilmez. Bu dosya production prices.json değildir."
             ),
         }
         OUT.parent.mkdir(parents=True, exist_ok=True)
