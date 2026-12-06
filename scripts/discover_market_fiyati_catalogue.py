@@ -27,8 +27,9 @@ LONGITUDE = 28.87992697199207
 DISTANCE_KM = 10
 PAGE_SIZE = 25  # API currently returns at most 25 records, regardless of requested size
 MAX_PAGES_PER_CATEGORY = 800  # 18,662 results require about 747 pages at 25/page
-REQUEST_DELAY = 0.35
-TIMEOUT = 30
+REQUEST_DELAY = 1.2
+MAX_RETRIES = 6
+TIMEOUT = 45
 USER_AGENT = "IspanakPriceFeed/1.0 (read-only category catalogue probe)"
 
 # Food categories only; exact display names from the site's category tree.
@@ -64,15 +65,31 @@ log = logging.getLogger("ispanak-marketfiyati-catalogue")
 
 
 def request_json(session: requests.Session, method: str, url: str, **kwargs: Any) -> Any:
-    response = session.request(method, url, timeout=TIMEOUT, **kwargs)
-    log.info("%s %s -> HTTP %s", method, url, response.status_code)
-    response.raise_for_status()
-    try:
-        data = response.json()
-    except ValueError as exc:
-        raise RuntimeError(f"JSON bekleniyordu; yanıt: {response.text[:500]}") from exc
-    time.sleep(REQUEST_DELAY)
-    return data
+    last_error: Exception | None = None
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            response = session.request(method, url, timeout=TIMEOUT, **kwargs)
+            log.info("%s %s -> HTTP %s", method, url, response.status_code)
+            if response.status_code == 429 or response.status_code >= 500:
+                response.raise_for_status()
+            response.raise_for_status()
+            try:
+                data = response.json()
+            except ValueError as exc:
+                raise RuntimeError(f"JSON bekleniyordu; yanıt: {response.text[:500]}") from exc
+            time.sleep(REQUEST_DELAY)
+            return data
+        except requests.RequestException as exc:
+            last_error = exc
+            if attempt >= MAX_RETRIES:
+                break
+            wait = min(60, 2 ** attempt)
+            log.warning(
+                "Bağlantı/servis hatası (%d/%d): %s. %d saniye sonra tekrar denenecek.",
+                attempt, MAX_RETRIES, exc, wait,
+            )
+            time.sleep(wait)
+    raise RuntimeError(f"{MAX_RETRIES} denemeden sonra istek başarısız: {last_error}")
 
 
 def flatten_category_names(data: Any) -> set[str]:
