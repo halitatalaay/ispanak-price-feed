@@ -10,6 +10,7 @@ from fetch_prices import (  # noqa: E402
     discover_category_pages,
     discover_market_pages,
     discover_product_pages,
+    discover_sitemap_urls,
     parse_market_page,
     parse_turkish_price,
     quantity_from_name,
@@ -22,6 +23,20 @@ def page(body: str) -> str:
 
 
 class NeredeucuzParserTests(unittest.TestCase):
+    def test_discover_category_pages_from_sitemap(self):
+        sitemap = """<?xml version="1.0"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>https://neredeucuz.com.tr/kategori/meyve-sebze</loc></url>
+          <url><loc>https://neredeucuz.com.tr/kategori/et-tavuk-balik</loc></url>
+        </urlset>"""
+        categories = discover_category_pages(sitemap)
+        assert "https://neredeucuz.com.tr/kategori/meyve-sebze" in categories
+        assert "https://neredeucuz.com.tr/kategori/et-tavuk-balik" in categories
+
+    def test_discover_sitemap_from_robots_txt(self):
+        robots = "User-agent: *\\nDisallow: /admin\\nSitemap: https://neredeucuz.com.tr/sitemap.xml"
+        assert discover_sitemap_urls(robots) == ["https://neredeucuz.com.tr/sitemap.xml"]
+
     def test_parse_bim_makarna_page(self):
         html = page("""
           <h1>BİM Makarna fiyatı ne kadar?</h1>
