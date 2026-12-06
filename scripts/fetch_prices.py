@@ -183,10 +183,10 @@ def get_page(session: requests.Session, url: str) -> tuple[int, str]:
 
 
 def discover_category_pages(*documents: str) -> list[str]:
-    """Find public category landing pages linked from the home/catalogue pages."""
+    """Find category URLs from HTML links and XML sitemap documents."""
     categories: set[str] = set()
-    for html in documents:
-        soup = BeautifulSoup(html, "html.parser")
+    for document in documents:
+        soup = BeautifulSoup(document, "html.parser")
         for anchor in soup.find_all("a", href=True):
             absolute = urljoin(BASE_URL, anchor["href"])
             parsed = urlparse(absolute)
@@ -194,8 +194,36 @@ def discover_category_pages(*documents: str) -> list[str]:
                 continue
             match = re.fullmatch(r"/kategori/([^/]+)/?", unquote(parsed.path))
             if match and match.group(1) not in {"kategori", "tum"}:
-                categories.add(absolute)
+                categories.add(absolute.rstrip("/"))
+
+        # Sitemap XML stores URLs in <loc> elements rather than <a href>.
+        xml = BeautifulSoup(document, "xml")
+        for loc in xml.find_all("loc"):
+            absolute = urljoin(BASE_URL, loc.get_text(strip=True))
+            parsed = urlparse(absolute)
+            if parsed.netloc != "neredeucuz.com.tr":
+                continue
+            match = re.fullmatch(r"/kategori/([^/]+)/?", unquote(parsed.path))
+            if match and match.group(1) not in {"kategori", "tum"}:
+                categories.add(absolute.rstrip("/"))
     return sorted(categories)
+
+
+def discover_sitemap_urls(*documents: str) -> list[str]:
+    """Extract same-domain sitemap URLs advertised by robots.txt or sitemap indexes."""
+    urls: set[str] = set()
+    for document in documents:
+        for match in re.findall(r"(?im)^\\s*sitemap:\\s*(https?://\\S+)", document):
+            absolute = urljoin(BASE_URL, match.strip())
+            if urlparse(absolute).netloc == "neredeucuz.com.tr":
+                urls.add(absolute)
+        xml = BeautifulSoup(document, "xml")
+        for loc in xml.find_all("loc"):
+            absolute = urljoin(BASE_URL, loc.get_text(strip=True))
+            parsed = urlparse(absolute)
+            if parsed.netloc == "neredeucuz.com.tr" and parsed.path.lower().endswith(".xml"):
+                urls.add(absolute)
+    return sorted(urls)
 
 
 def discover_product_pages(*documents: str) -> list[tuple[str, str]]:
@@ -363,15 +391,32 @@ def run_crawler() -> dict[str, Any]:
     if status != 200:
         raise RuntimeError(f"Neredeucuz ürün kataloğu HTTP {status}; mevcut fiyat dosyası korunacak.")
 
-    # Only crawl category URLs actually linked by the source. Guessed slugs
-    # create noisy 404s and do not prove that a category exists.
-    category_urls = set(discover_category_pages(home_html, catalogue_html))
-    # These two category slugs are confirmed public pages on neredeucuz.
-    # Do not guess the remaining category slugs until their exact URLs are verified.
-    category_urls.update({
-        f"{BASE_URL}/kategori/temel-gida",
-        f"{BASE_URL}/kategori/sut-kahvaltilik",
-    })
+    # Discover all public category URLs through page links and the site's
+    # robots.txt / sitemap index. This avoids guessing category slugs.
+    robots_status, robots_text = get_page(session, f"{BASE_URL}/robots.txt")
+    sitemap_documents: list[str] = []
+    sitemap_queue = set(discover_sitemap_urls(robots_text)) if robots_status == 200 else set()
+    sitemap_queue.update({f"{BASE_URL}/sitemap.xml", f"{BASE_URL}/sitemap_index.xml"})
+    visited_sitemaps: set[str] = set()
+    while sitemap_queue and len(visited_sitemaps) < 20:
+        sitemap_url = sitemap_queue.pop()
+        if sitemap_url in visited_sitemaps:
+            continue
+        visited_sitemaps.add(sitemap_url)
+        try:
+            sitemap_status, sitemap_text = get_page(session, sitemap_url)
+            if sitemap_status != 200:
+                continue
+            sitemap_documents.append(sitemap_text)
+            sitemap_queue.update(
+                set(discover_sitemap_urls(sitemap_text)) - visited_sitemaps
+            )
+        except Exception as exc:
+            log.warning("Site haritası atlandı (%s): %s", sitemap_url, exc)
+
+    category_urls = set(
+        discover_category_pages(home_html, catalogue_html, *sitemap_documents)
+    )
     category_documents: list[str] = []
     for category_url in category_urls:
         try:
