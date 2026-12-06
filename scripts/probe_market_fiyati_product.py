@@ -13,7 +13,7 @@ URL = "https://api.marketfiyati.org.tr/api/v2/searchByIdentity"
 TIMEOUT = 25
 
 PAYLOAD: dict[str, Any] = {
-    "identity": "0YT7",
+    "identity": "1I9X",
     "identityType": "id",
     "pages": 0,
     "size": 1,
@@ -80,7 +80,7 @@ def main() -> int:
         print("Bu test prices.json dosyasını değiştirmedi.")
         return 0
     except (requests.RequestException, RuntimeError) as exc:
-        print(f"Market Fiyatı ürün testi başarısız: {exc}", file=sys.stderr)
+        print(f"Market Fiyati ürün testi başarısız: {exc}", file=sys.stderr)
         return 1
 
 
