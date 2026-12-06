@@ -1,25 +1,8 @@
 {
   "schemaVersion": 2,
   "currency": "TRY",
-  "updatedAt": "2026-12-06T17:15:58Z",
+  "updatedAt": "2026-12-06T17:52:13Z",
   "items": [
-    {
-      "productKey": "nohut_1kg",
-      "retailer": "BİM",
-      "sourceId": "bim_nohut_1kg",
-      "name": "Nohut",
-      "matchedName": "nohut 1000 g",
-      "quantity": "1 kg",
-      "regularPrice": 360.0,
-      "displayedPrice": 32.5,
-      "loyaltyPrice": null,
-      "currency": "TRY",
-      "region": null,
-      "observedAt": "2026-12-06T16:27:34Z",
-      "sourceUrl": "https://www.bim.com.tr/aktuel-urunler/nohut-1-12/aktuel.aspx",
-      "availability": "stale_last_success",
-      "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
-    },
     {
       "productKey": "nohut_1kg",
       "retailer": "ŞOK",
@@ -31,45 +14,11 @@
       "displayedPrice": 52.9,
       "loyaltyPrice": null,
       "currency": "TRY",
-      "region": null,
-      "observedAt": "2026-12-06T17:15:24Z",
+      "region": "ŞOK ürün sayfası; mağaza stoğu ve teslimat koşulları değişebilir.",
+      "observedAt": "2026-12-06T17:51:48Z",
       "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-nohut-1-kg-p-9054",
       "availability": "page_price_visible",
-      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
-    },
-    {
-      "productKey": "nohut_1kg",
-      "retailer": "CarrefourSA",
-      "sourceId": "carrefour_nohut_1kg",
-      "name": "Carrefour Nohut 1 kg",
-      "matchedName": "carrefour nohut 1 kg",
-      "quantity": "1 kg",
-      "regularPrice": 62.95,
-      "displayedPrice": 62.95,
-      "loyaltyPrice": null,
-      "currency": "TRY",
-      "region": "Kaynak sayfada Kozyatağı Mh. teslimat bölgesi seçiliydi.",
-      "observedAt": "2026-12-06T18:45:58+03:00",
-      "sourceUrl": "https://www.carrefoursa.com/carrefour-nohut-1-kg-p-30464709",
-      "availability": "stale_last_success",
-      "priceNote": "Teslimat bölgesi ve mağazaya göre değişebilir."
-    },
-    {
-      "productKey": "nohut_1kg",
-      "retailer": "Migros",
-      "sourceId": "migroskop_reis_nohut_1kg",
-      "name": "Reis Koçbaşı",
-      "matchedName": "reis koçbaşı nohut 1 kg",
-      "quantity": "1 kg",
-      "regularPrice": 300.95,
-      "displayedPrice": 44.95,
-      "loyaltyPrice": 44.95,
-      "currency": "TRY",
-      "region": "Migroskop kampanya kataloğu; standart Sanal Market sepetiyle aynı olduğu varsayılmaz",
-      "observedAt": "2026-12-06T16:27:42Z",
-      "sourceUrl": "https://migroskop.migros.com.tr/migroskop",
-      "availability": "stale_last_success",
-      "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
+      "priceNote": "Fiyat herkese açık ürün kartından okundu; mağaza, bölge, stok ve kampanya koşulları değişebilir."
     },
     {
       "productKey": "kirmizi_mercimek_1kg",
@@ -82,11 +31,11 @@
       "displayedPrice": 49.5,
       "loyaltyPrice": null,
       "currency": "TRY",
-      "region": null,
-      "observedAt": "2026-12-06T17:15:50Z",
+      "region": "ŞOK ürün sayfası; mağaza stoğu ve teslimat koşulları değişebilir.",
+      "observedAt": "2026-12-06T17:51:50Z",
       "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-kirmizi-mercimek-1000-g-p-9055",
       "availability": "page_price_visible",
-      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
+      "priceNote": "Fiyat herkese açık ürün kartından okundu; mağaza, bölge, stok ve kampanya koşulları değişebilir."
     },
     {
       "productKey": "pirinc_1kg",
@@ -95,15 +44,15 @@
       "name": "Anadolu Mutfağı",
       "matchedName": "anadolu mutfağı pirinç",
       "quantity": "1 kg",
-      "regularPrice": 64.5,
-      "displayedPrice": 64.5,
+      "regularPrice": 81.0,
+      "displayedPrice": 81.0,
       "loyaltyPrice": null,
       "currency": "TRY",
-      "region": null,
-      "observedAt": "2026-12-06T17:15:52Z",
+      "region": "ŞOK ürün sayfası; mağaza stoğu ve teslimat koşulları değişebilir.",
+      "observedAt": "2026-12-06T17:51:53Z",
       "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-yerli-pilavlik-pirinc-1-kg-p-1366",
       "availability": "page_price_visible",
-      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
+      "priceNote": "Fiyat herkese açık ürün kartından okundu; mağaza, bölge, stok ve kampanya koşulları değişebilir."
     },
     {
       "productKey": "makarna_500g",
@@ -116,11 +65,11 @@
       "displayedPrice": 30.0,
       "loyaltyPrice": null,
       "currency": "TRY",
-      "region": null,
-      "observedAt": "2026-12-06T17:15:55Z",
+      "region": "ŞOK ürün sayfası; mağaza stoğu ve teslimat koşulları değişebilir.",
+      "observedAt": "2026-12-06T17:51:55Z",
       "sourceUrl": "https://www.sokmarket.com.tr/filiz-makarna-spaghetti-500-g-p-4845",
       "availability": "page_price_visible",
-      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
+      "priceNote": "Fiyat herkese açık ürün kartından okundu; mağaza, bölge, stok ve kampanya koşulları değişebilir."
     },
     {
       "productKey": "yogurt_1500g",
@@ -133,86 +82,174 @@
       "displayedPrice": 107.0,
       "loyaltyPrice": null,
       "currency": "TRY",
-      "region": null,
-      "observedAt": "2026-12-06T17:15:57Z",
+      "region": "ŞOK ürün sayfası; mağaza stoğu ve teslimat koşulları değişebilir.",
+      "observedAt": "2026-12-06T17:51:57Z",
       "sourceUrl": "https://www.sokmarket.com.tr/mis-yogurt-tam-yagli-homojenize-1500-g-p-5902",
       "availability": "page_price_visible",
-      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
+      "priceNote": "Fiyat herkese açık ürün kartından okundu; mağaza, bölge, stok ve kampanya koşulları değişebilir."
     }
   ],
   "sources": [
     {
-      "sourceId": "bim_nohut_1kg",
-      "retailer": "BİM",
-      "status": "failed",
-      "message": "Aynı ürün alanında 35 farklı fiyat bulundu; otomatik seçim güvenli değil.",
-      "checkedAt": "2026-12-06T17:15:21Z"
-    },
-    {
       "sourceId": "sok_nohut_1kg",
       "retailer": "ŞOK",
       "status": "ok",
-      "checkedAt": "2026-12-06T17:15:24Z"
-    },
-    {
-      "sourceId": "carrefour_nohut_1kg",
-      "retailer": "CarrefourSA",
-      "status": "failed",
-      "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/carrefour-nohut-1-kg-p-30464709",
-      "checkedAt": "2026-12-06T17:15:25Z"
-    },
-    {
-      "sourceId": "migroskop_reis_nohut_1kg",
-      "retailer": "Migros / Migroskop",
-      "status": "failed",
-      "message": "Aynı ürün alanında 14 farklı fiyat bulundu; otomatik seçim güvenli değil.",
-      "checkedAt": "2026-12-06T17:15:46Z"
-    },
-    {
-      "sourceId": "yemeksepeti_koop_nohut_1kg",
-      "retailer": "Yemeksepeti / KOOP Market",
-      "status": "failed",
-      "message": "403 Client Error: Forbidden for url: https://www.yemeksepeti.com/shop/z1xy/koop-market-z1xy/category/8b9cf634-8c29-465f-9bc0-d998c09d088c",
-      "checkedAt": "2026-12-06T17:15:47Z"
+      "checkedAt": "2026-12-06T17:51:48Z"
     },
     {
       "sourceId": "sok_kirmizi_mercimek_1kg",
       "retailer": "ŞOK",
       "status": "ok",
-      "checkedAt": "2026-12-06T17:15:50Z"
+      "checkedAt": "2026-12-06T17:51:50Z"
     },
     {
       "sourceId": "sok_pirinc_1kg",
       "retailer": "ŞOK",
       "status": "ok",
-      "checkedAt": "2026-12-06T17:15:52Z"
+      "checkedAt": "2026-12-06T17:51:53Z"
     },
     {
       "sourceId": "sok_makarna_500g",
       "retailer": "ŞOK",
       "status": "ok",
-      "checkedAt": "2026-12-06T17:15:55Z"
+      "checkedAt": "2026-12-06T17:51:55Z"
     },
     {
       "sourceId": "sok_yogurt_1500g",
       "retailer": "ŞOK",
       "status": "ok",
-      "checkedAt": "2026-12-06T17:15:57Z"
+      "checkedAt": "2026-12-06T17:51:57Z"
+    },
+    {
+      "sourceId": "a101_ovadan_yerli_pilavlik_pirinc_1kg_v1",
+      "retailer": "A101",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.a101.com.tr/kapida/temel-gida/pirinc",
+      "checkedAt": "2026-12-06T17:51:58Z"
+    },
+    {
+      "sourceId": "a101_filiz_ince_uzun_makarna_500g_v1",
+      "retailer": "A101",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.a101.com.tr/kapida/temel-gida/makarna",
+      "checkedAt": "2026-12-06T17:51:59Z"
+    },
+    {
+      "sourceId": "a101_birsah_yogurt_1500g_v1",
+      "retailer": "A101",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/surulebilir-peynir",
+      "checkedAt": "2026-12-06T17:52:00Z"
+    },
+    {
+      "sourceId": "carrefour_category_nohut_1kg_v1",
+      "retailer": "CarrefourSA",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/nohut/c/1154",
+      "checkedAt": "2026-12-06T17:52:01Z"
+    },
+    {
+      "sourceId": "carrefour_category_lentil_1kg_v1",
+      "retailer": "CarrefourSA",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/kirmizi-mercimek/c/1147",
+      "checkedAt": "2026-12-06T17:52:03Z"
+    },
+    {
+      "sourceId": "carrefour_category_rice_1kg_v1",
+      "retailer": "CarrefourSA",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/carrefour/pirinc/b/1134",
+      "checkedAt": "2026-12-06T17:52:04Z"
+    },
+    {
+      "sourceId": "carrefour_category_pasta_500g_v1",
+      "retailer": "CarrefourSA",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/carrefour/makarna/b/1123",
+      "checkedAt": "2026-12-06T17:52:05Z"
+    },
+    {
+      "sourceId": "carrefour_category_yogurt_1500g_v1",
+      "retailer": "CarrefourSA",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/carrefour/yogurt/b/1389",
+      "checkedAt": "2026-12-06T17:52:06Z"
+    },
+    {
+      "sourceId": "migros_sanal_nohut_1kg_v1",
+      "retailer": "Migros Sanal Market",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.migros.com.tr/rest/search/screens/products?q=nohut&page=1&size=30",
+      "checkedAt": "2026-12-06T17:52:07Z"
+    },
+    {
+      "sourceId": "migros_sanal_kirmizi_mercimek_1kg_v1",
+      "retailer": "Migros Sanal Market",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.migros.com.tr/rest/search/screens/products?q=k%C4%B1rm%C4%B1z%C4%B1+mercimek&page=1&size=30",
+      "checkedAt": "2026-12-06T17:52:08Z"
+    },
+    {
+      "sourceId": "migros_sanal_pirinc_1kg_v1",
+      "retailer": "Migros Sanal Market",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.migros.com.tr/rest/search/screens/products?q=pirin%C3%A7&page=1&size=30",
+      "checkedAt": "2026-12-06T17:52:09Z"
+    },
+    {
+      "sourceId": "migros_sanal_makarna_500g_v1",
+      "retailer": "Migros Sanal Market",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.migros.com.tr/rest/search/screens/products?q=makarna&page=1&size=30",
+      "checkedAt": "2026-12-06T17:52:10Z"
+    },
+    {
+      "sourceId": "migros_sanal_yogurt_1500g_v1",
+      "retailer": "Migros Sanal Market",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.migros.com.tr/rest/search/screens/products?q=yo%C4%9Furt&page=1&size=30",
+      "checkedAt": "2026-12-06T17:52:11Z"
+    },
+    {
+      "sourceId": "yemeksepeti_bim_pirinc_1kg_v1",
+      "retailer": "BİM (Yemeksepeti)",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.yemeksepeti.com/shop/i8wo/bim-i8wo",
+      "checkedAt": "2026-12-06T17:52:12Z"
+    },
+    {
+      "sourceId": "yemeksepeti_bim_makarna_500g_v1",
+      "retailer": "BİM (Yemeksepeti)",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.yemeksepeti.com/shop/i8wo/bim-i8wo",
+      "checkedAt": "2026-12-06T17:52:13Z"
+    },
+    {
+      "sourceId": "yemeksepeti_bim_yogurt_1500g_v1",
+      "retailer": "BİM (Yemeksepeti)",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.yemeksepeti.com/shop/i8wo/bim-i8wo",
+      "checkedAt": "2026-12-06T17:52:13Z"
     }
   ],
   "notConfigured": [
     {
-      "retailer": "A101",
-      "reason": "Bu sürümde sabit ve herkese açık ürün-fiyat sayfası doğrulanmadı."
+      "retailer": "Migroskop",
+      "reason": "Bu karşılaştırmada kullanılmıyor; istenen kaynak normal Migros Sanal Market fiyatıdır."
+    },
+    {
+      "retailer": "Yemeksepeti Market (BİM dışındaki mağazalar)",
+      "reason": "Bu sürümde yalnızca herkese açık BİM mağaza sayfası kaynak olarak kullanılır."
     },
     {
       "retailer": "Getir",
-      "reason": "Ürün ve fiyat listesi teslimat adresine/uygulama bağlamına göre sunuluyor."
+      "reason": "Ürün ve fiyat listesi teslimat adresine/uygulama oturumuna bağlı; herkese açık sabit fiyatlı ürün sayfası doğrulanmadı."
     },
     {
-      "retailer": "Trendyol Hızlı Market",
-      "reason": "Market ve fiyat listesi teslimat bölgesine bağlı; kararlı genel ürün sayfası doğrulanmadı."
+      "retailer": "Trendyol Go",
+      "reason": "Market ve fiyat listesi teslimat bölgesine bağlı; herkese açık kararlı ürün-fiyat sayfası doğrulanmadı."
     }
   ],
-  "disclaimer": "Yalnızca ürün adı, miktarı ve fiyatı aynı ürün bölümünde doğrulanan kayıtlar güncel sayılır. availability=stale_last_success olan kayıtlar eski fiyatlardır."
+  "disclaimer": "Yalnızca ürün adı, paket miktarı ve fiyatı aynı ürün kaydında doğrulanan kayıtlar güncel sayılır. availability=stale_last_success kayıtları eski fiyatlardır ve güncel karşılaştırmaya katılmamalıdır. Migros satırı normal Migros Sanal Market ürün aramasından gelir; Migroskop ürünleri hariç tutulur. BİM satırları Yemeksepeti içindeki BİM mağaza sayfasından gelir; tahmini fiyatlar hariç tutulur. Teslimat adresi, mağaza stoğu ve kampanya koşulları fiyatı değiştirebilir."
 }
