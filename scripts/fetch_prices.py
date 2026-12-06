@@ -320,13 +320,13 @@ def parse_market_page(
         "unitPrice": unit_price,
         "unitMeasure": unit_measure,
         "currency": "TRY",
-        "region": "Türkiye geneli günlük referans fiyatı; şubeye ve bölgeye göre değişebilir.",
+        "region": "Genel fiyat",
         "observedAt": observed_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "sourceUrl": source_url,
         "availability": availability,
         "priceNote": (
-            "Neredeucuz Türkiye geneli zincir referans fiyatı; günlük veri. "
-            "Birim fiyat bilgi amaçlıdır; gerçek şube/kasa fiyatı değişebilir."
+            "Neredeucuz tarafından yayımlanan, konum gerektirmeyen genel zincir referans fiyatı. "
+            "Birim fiyat bilgi amaçlıdır; şube, stok ve kampanya koşullarında farklılık olabilir."
         ),
         "sourceTitle": title,
     }
@@ -493,9 +493,9 @@ def main() -> int:
         "currency": "TRY",
         "updatedAt": now_iso(),
         "dataProvider": "Neredeucuz",
-        "dataScope": "Neredeucuz public catalogue/category pages seklinde bulunan Türkiye geneli zincir referans fiyatları; tüm 50.000+ ürün kataloğu veya şube bazlı canlı fiyat değildir.",
+        "dataScope": "Konum gerektirmeyen genel zincir referans fiyatları; Neredeucuz herkese açık katalog ve kategori sayfalarında bulunan ürünler. Şube bazlı canlı fiyat değildir.",
         "catalogueProducts": len(result["products"]),
-        "catalogueScope": "Public /fiyat ve /kategori sayfalarında bağlantısı bulunan ürünler; konuma bağlı taze ürünler bu statik taramada garanti edilmez.",
+        "catalogueScope": "Herkese açık /fiyat ve /kategori sayfalarında bağlantısı bulunan ürünler; kaynakta listelenmeyen ürünler bu veri akışına dahil değildir.",
         "marketPagesChecked": result["marketPagesChecked"],
         "items": list(collected.values()),
         "sources": sources,
@@ -505,8 +505,8 @@ def main() -> int:
             {"retailer": "Trendyol Go", "reason": "Neredeucuz'un bu fiyat kataloğunda bulunmuyor."},
         ],
         "disclaimer": (
-            "Fiyatlar Neredeucuz'un yayımladığı Türkiye geneli zincir bazlı günlük referanslardır. "
-            "Şube, şehir, stok, kampanya ve teslimat koşullarına göre kasadaki fiyat farklı olabilir. "
+            "Fiyatlar Neredeucuz'un konum bilgisi istemeden yayımladığı genel zincir referanslarıdır. "
+            "Şube, stok, kampanya ve teslimat koşullarına göre kasadaki fiyat farklı olabilir. "
             "Yalnızca ürün adı, paket fiyatı, miktarı ve kaynak güncelleme tarihi birlikte doğrulanan kayıtlar "
             "güncel karşılaştırmaya alınır; eski kayıtlar stale_last_success olarak tutulur."
         ),
