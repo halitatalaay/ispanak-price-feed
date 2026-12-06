@@ -94,3 +94,35 @@ NOT_CONFIGURED = [
 
 PRICE_RE = re.compile(
     r"(?:₺\s*)?(\d{1,3}(?:\.\d{3})*|\d+)[,.]\s*(\d{2})\s*(?:₺|TL)"
+    r"|(?:₺\s*)(\d{1,3}(?:\.\d{3})*|\d+)[,.]\s*(\d{2})",
+    re.IGNORECASE,
+)
+PROMO_RE = re.compile(r"indirim|kampanya|money|yerine|önce|once|eski fiyat|liste fiyat", re.I)
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def normalize_text(value: str) -> str:
+    value = value.casefold().replace("ı", "i")
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return " ".join(value.split())
+
+
+def parse_prices(text: str) -> list[float]:
+    """Read currency-labelled amounts only; never treat bare weights/SKUs as prices."""
+    normalized = re.sub(r"₺\s*(\d[\d.]*)\s*,\s*(\d{2})", r"₺\1,\2", text)
+    normalized = re.sub(r"(\d[\d.]*)\s*,\s*(\d{2})\s*₺", r"\1,\2₺", normalized)
+    values: list[float] = []
+    for match in PRICE_RE.finditer(normalized):
+        whole = match.group(1) or match.group(3)
+        cents = match.group(2) or match.group(4)
+        if whole is None or cents is None:
+            continue
+        try:
+            value = float(whole.replace(".", "") + "." + cents)
+        except ValueError:
+            continue
+        if 0 < value < 1_000_000 and (not values or abs(values[-1] - value) > 0.001):
