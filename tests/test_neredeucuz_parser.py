@@ -75,6 +75,26 @@ class NeredeucuzParserTests(unittest.TestCase):
         assert record["availability"] == "page_price_visible"
 
 
+    def test_chicken_page_does_not_accept_egg_result(self):
+        html = page("""
+          <h1>ŞOK Tavuk fiyatı ne kadar?</h1>
+          <p>ŞOK</p>
+          <p>₺9,50/adet</p>
+          <p>paket ₺95,00 · Anadolu Çiftliği Gezen Tavuk Yumurta M Boy 10 Adet</p>
+          <p>son güncelleme: 06.12.2026</p>
+          <h2>Tavuk hangi markette ne kadar?</h2>
+        """)
+        record = parse_market_page(
+            html,
+            product_slug="tavuk",
+            market_slug="sok",
+            retailer="ŞOK",
+            source_url="https://neredeucuz.com.tr/market/sok/tavuk",
+            now=datetime(2026, 12, 6, 12, tzinfo=timezone.utc),
+        )
+        assert record is None
+
+
     def test_no_price_page_is_not_published(self):
         html = page("""
           <h1>BİM Pirinç fiyatı ne kadar?</h1>
