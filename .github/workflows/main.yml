@@ -1,0 +1,47 @@
+
+name: Ispanak Market Fiyat Güncelleme
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4,10,16 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ispanak-price-reader
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Gerekli paketleri yükle
+        run: pip install -r requirements.txt
+
+      - name: Market fiyatlarını kontrol et
+        run: python scripts/fetch_prices.py
+
+      - name: Güncel fiyatları kaydet
+        run: |
+          if git diff --quiet -- data/prices.json; then
+            echo "Fiyatlarda değişiklik yok."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json
+          git commit -m "Market fiyatlarını güncelle"
+          git push
