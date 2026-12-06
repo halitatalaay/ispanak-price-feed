@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "currency": "TRY",
+  "updatedAt": "2026-12-06T18:45:58+03:00",
+  "items": [
+    {
+      "productKey": "nohut_1kg",
+      "retailer": "BİM",
+      "sourceId": "bim_nohut_1kg",
+      "name": "Nohut 1 kg",
+      "matchedName": "nohut 1000 g",
+      "quantity": "1 kg",
+      "regularPrice": 62.5,
+      "displayedPrice": 52.75,
+      "loyaltyPrice": null,
+      "currency": "TRY",
+      "region": null,
+      "observedAt": "2026-12-06T18:45:58+03:00",
+      "sourceUrl": "https://www.bim.com.tr/aktuel-urunler/nohut-1-12/aktuel.aspx",
+      "availability": "page_price_visible",
+      "priceNote": "BİM sayfasında 62,50 TL normal fiyat ve 52,75 TL indirimli fiyat görüntülendi."
+    },
+    {
+      "productKey": "nohut_1kg",
+      "retailer": "CarrefourSA",
+      "sourceId": "carrefour_nohut_1kg",
+      "name": "Carrefour Nohut 1 kg",
+      "matchedName": "carrefour nohut 1 kg",
+      "quantity": "1 kg",
+      "regularPrice": 62.95,
+      "displayedPrice": 62.95,
+      "loyaltyPrice": null,
+      "currency": "TRY",
+      "region": "Kaynak sayfada Kozyatağı Mh. teslimat bölgesi seçiliydi.",
+      "observedAt": "2026-12-06T18:45:58+03:00",
+      "sourceUrl": "https://www.carrefoursa.com/carrefour-nohut-1-kg-p-30464709",
+      "availability": "page_price_visible",
+      "priceNote": "Teslimat bölgesi ve mağazaya göre değişebilir."
+    },
+    {
+      "productKey": "nohut_1kg",
+      "retailer": "Migros / Migroskop",
+      "sourceId": "migroskop_reis_nohut_1kg",
+      "name": "Reis Koçbaşı Nohut 1 kg",
+      "matchedName": "reis koçbaşı nohut 1 kg",
+      "quantity": "1 kg",
+      "regularPrice": 194.95,
+      "displayedPrice": 144.95,
+      "loyaltyPrice": 144.95,
+      "currency": "TRY",
+      "region": "Migroskop kampanya kataloğu; standart Sanal Market fiyatı olduğu varsayılmamalıdır.",
+      "observedAt": "2026-12-06T18:45:58+03:00",
+      "sourceUrl": "https://migroskop.migros.com.tr/migroskop",
+      "availability": "page_price_visible",
+      "priceNote": "194,95 TL standart; 144,95 TL Money fiyatı olarak görüntülendi."
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "bim_nohut_1kg",
+      "retailer": "BİM",
+      "status": "web_observed_seed",
+      "checkedAt": "2026-12-06T18:45:58+03:00"
+    },
+    {
+      "sourceId": "carrefour_nohut_1kg",
+      "retailer": "CarrefourSA",
+      "status": "web_observed_seed",
+      "checkedAt": "2026-12-06T18:45:58+03:00"
+    },
+    {
+      "sourceId": "migroskop_reis_nohut_1kg",
+      "retailer": "Migros / Migroskop",
+      "status": "web_observed_seed",
+      "checkedAt": "2026-12-06T18:45:58+03:00"
+    },
+    {
+      "sourceId": "sok_nohut_1kg",
+      "retailer": "ŞOK",
+      "status": "awaiting_first_bot_fetch",
+      "checkedAt": null
+    },
+    {
+      "sourceId": "yemeksepeti_koop_nohut_1kg",
+      "retailer": "Yemeksepeti / KOOP Market",
+      "status": "awaiting_first_bot_fetch",
+      "checkedAt": null
+    }
+  ],
+  "notConfigured": [
+    {
+      "retailer": "A101",
+      "reason": "Sabit ve herkese açık ürün-fiyat sayfası henüz doğrulanmadı."
+    },
+    {
+      "retailer": "Getir",
+      "reason": "Ürün ve fiyat bilgisi teslimat adresine göre sunuluyor."
+    },
+    {
+      "retailer": "Trendyol Hızlı Market",
+      "reason": "Market ve ürün listesi teslimat bölgesine bağlı."
+    }
+  ],
+  "disclaimer": "Bu başlangıç verileri 6 Aralık 2026 tarihinde herkese açık sayfa metinlerinden gözlemlendi; GitHub botunun ilk başarılı çalıştırması yeni observedAt değerleri üretmelidir. Fiyatlar mağaza, bölge, kampanya ve üyelik koşullarına göre değişebilir. Eski kayıtlar stale_last_success olarak işaretlenir ve canlı diye gösterilmemelidir."
+}
