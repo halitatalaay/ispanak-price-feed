@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from fetch_prices import (  # noqa: E402
     canonical_product_key,
+    discover_category_pages,
     discover_market_pages,
     discover_product_pages,
     parse_market_page,
@@ -45,6 +46,8 @@ class NeredeucuzParserTests(unittest.TestCase):
         assert record["regularPrice"] == 17.0
         assert record["quantity"] == "500 g"
         assert record["availability"] == "page_price_visible"
+        assert record["region"] == "Genel fiyat"
+        assert "konum gerektirmeyen" in record["priceNote"]
 
 
     def test_parse_migros_rice_page(self):
@@ -129,6 +132,18 @@ class NeredeucuzParserTests(unittest.TestCase):
         assert canonical_product_key("makarna") == "makarna_500g"
         assert canonical_product_key("mercimek") == "kirmizi_mercimek_1kg"
         assert canonical_product_key("yogurt") == "yogurt_1500g"
+
+
+    def test_discover_category_pages(self):
+        html = page("""
+          <a href="/kategori/temel-gida">Temel gıda</a>
+          <a href="/kategori/sut-urunleri">Süt ürünleri</a>
+          <a href="/iletisim">İletişim</a>
+        """)
+        assert discover_category_pages(html) == [
+            "https://neredeucuz.com.tr/kategori/sut-urunleri",
+            "https://neredeucuz.com.tr/kategori/temel-gida",
+        ]
 
 
     def test_discover_product_pages_and_market_links(self):
