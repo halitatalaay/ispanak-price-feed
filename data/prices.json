@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "currency": "TRY",
-  "updatedAt": "2026-12-06T16:58:18Z",
+  "updatedAt": "2026-12-06T17:15:58Z",
   "items": [
     {
       "productKey": "nohut_1kg",
@@ -32,7 +32,7 @@
       "loyaltyPrice": null,
       "currency": "TRY",
       "region": null,
-      "observedAt": "2026-12-06T16:58:08Z",
+      "observedAt": "2026-12-06T17:15:24Z",
       "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-nohut-1-kg-p-9054",
       "availability": "page_price_visible",
       "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
@@ -70,6 +70,74 @@
       "sourceUrl": "https://migroskop.migros.com.tr/migroskop",
       "availability": "stale_last_success",
       "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
+    },
+    {
+      "productKey": "kirmizi_mercimek_1kg",
+      "retailer": "ŞOK",
+      "sourceId": "sok_kirmizi_mercimek_1kg",
+      "name": "Kırmızı Mercimek",
+      "matchedName": "kırmızı mercimek",
+      "quantity": "1 kg",
+      "regularPrice": 49.5,
+      "displayedPrice": 49.5,
+      "loyaltyPrice": null,
+      "currency": "TRY",
+      "region": null,
+      "observedAt": "2026-12-06T17:15:50Z",
+      "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-kirmizi-mercimek-1000-g-p-9055",
+      "availability": "page_price_visible",
+      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
+    },
+    {
+      "productKey": "pirinc_1kg",
+      "retailer": "ŞOK",
+      "sourceId": "sok_pirinc_1kg",
+      "name": "Anadolu Mutfağı",
+      "matchedName": "anadolu mutfağı pirinç",
+      "quantity": "1 kg",
+      "regularPrice": 64.5,
+      "displayedPrice": 64.5,
+      "loyaltyPrice": null,
+      "currency": "TRY",
+      "region": null,
+      "observedAt": "2026-12-06T17:15:52Z",
+      "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-yerli-pilavlik-pirinc-1-kg-p-1366",
+      "availability": "page_price_visible",
+      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
+    },
+    {
+      "productKey": "makarna_500g",
+      "retailer": "ŞOK",
+      "sourceId": "sok_makarna_500g",
+      "name": "Filiz",
+      "matchedName": "filiz makarna spaghetti",
+      "quantity": "500 g",
+      "regularPrice": 30.0,
+      "displayedPrice": 30.0,
+      "loyaltyPrice": null,
+      "currency": "TRY",
+      "region": null,
+      "observedAt": "2026-12-06T17:15:55Z",
+      "sourceUrl": "https://www.sokmarket.com.tr/filiz-makarna-spaghetti-500-g-p-4845",
+      "availability": "page_price_visible",
+      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
+    },
+    {
+      "productKey": "yogurt_1500g",
+      "retailer": "ŞOK",
+      "sourceId": "sok_yogurt_1500g",
+      "name": "Mis",
+      "matchedName": "mis yoğurt",
+      "quantity": "1500 g",
+      "regularPrice": 107.0,
+      "displayedPrice": 107.0,
+      "loyaltyPrice": null,
+      "currency": "TRY",
+      "region": null,
+      "observedAt": "2026-12-06T17:15:57Z",
+      "sourceUrl": "https://www.sokmarket.com.tr/mis-yogurt-tam-yagli-homojenize-1500-g-p-5902",
+      "availability": "page_price_visible",
+      "priceNote": "Fiyat eşleşen ürün bölümünden okundu; bölge, kampanya ve üyelik koşulları değişebilir."
     }
   ],
   "sources": [
@@ -78,34 +146,58 @@
       "retailer": "BİM",
       "status": "failed",
       "message": "Aynı ürün alanında 35 farklı fiyat bulundu; otomatik seçim güvenli değil.",
-      "checkedAt": "2026-12-06T16:58:06Z"
+      "checkedAt": "2026-12-06T17:15:21Z"
     },
     {
       "sourceId": "sok_nohut_1kg",
       "retailer": "ŞOK",
       "status": "ok",
-      "checkedAt": "2026-12-06T16:58:08Z"
+      "checkedAt": "2026-12-06T17:15:24Z"
     },
     {
       "sourceId": "carrefour_nohut_1kg",
       "retailer": "CarrefourSA",
       "status": "failed",
       "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/carrefour-nohut-1-kg-p-30464709",
-      "checkedAt": "2026-12-06T16:58:10Z"
+      "checkedAt": "2026-12-06T17:15:25Z"
     },
     {
       "sourceId": "migroskop_reis_nohut_1kg",
       "retailer": "Migros / Migroskop",
       "status": "failed",
       "message": "Aynı ürün alanında 14 farklı fiyat bulundu; otomatik seçim güvenli değil.",
-      "checkedAt": "2026-12-06T16:58:15Z"
+      "checkedAt": "2026-12-06T17:15:46Z"
     },
     {
       "sourceId": "yemeksepeti_koop_nohut_1kg",
       "retailer": "Yemeksepeti / KOOP Market",
       "status": "failed",
       "message": "403 Client Error: Forbidden for url: https://www.yemeksepeti.com/shop/z1xy/koop-market-z1xy/category/8b9cf634-8c29-465f-9bc0-d998c09d088c",
-      "checkedAt": "2026-12-06T16:58:16Z"
+      "checkedAt": "2026-12-06T17:15:47Z"
+    },
+    {
+      "sourceId": "sok_kirmizi_mercimek_1kg",
+      "retailer": "ŞOK",
+      "status": "ok",
+      "checkedAt": "2026-12-06T17:15:50Z"
+    },
+    {
+      "sourceId": "sok_pirinc_1kg",
+      "retailer": "ŞOK",
+      "status": "ok",
+      "checkedAt": "2026-12-06T17:15:52Z"
+    },
+    {
+      "sourceId": "sok_makarna_500g",
+      "retailer": "ŞOK",
+      "status": "ok",
+      "checkedAt": "2026-12-06T17:15:55Z"
+    },
+    {
+      "sourceId": "sok_yogurt_1500g",
+      "retailer": "ŞOK",
+      "status": "ok",
+      "checkedAt": "2026-12-06T17:15:57Z"
     }
   ],
   "notConfigured": [
