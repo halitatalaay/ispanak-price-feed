@@ -1,24 +1,41 @@
 {
   "schemaVersion": 2,
   "currency": "TRY",
-  "updatedAt": "2026-12-06T18:45:58+03:00",
+  "updatedAt": "2026-12-06T16:22:00Z",
   "items": [
     {
       "productKey": "nohut_1kg",
       "retailer": "BİM",
       "sourceId": "bim_nohut_1kg",
-      "name": "Nohut 1 kg",
+      "name": "Nohut",
       "matchedName": "nohut 1000 g",
       "quantity": "1 kg",
-      "regularPrice": 62.5,
-      "displayedPrice": 52.75,
+      "regularPrice": 360.0,
+      "displayedPrice": 32.5,
       "loyaltyPrice": null,
       "currency": "TRY",
       "region": null,
-      "observedAt": "2026-12-06T18:45:58+03:00",
+      "observedAt": "2026-12-06T16:21:48Z",
       "sourceUrl": "https://www.bim.com.tr/aktuel-urunler/nohut-1-12/aktuel.aspx",
       "availability": "page_price_visible",
-      "priceNote": "BİM sayfasında 62,50 TL normal fiyat ve 52,75 TL indirimli fiyat görüntülendi."
+      "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
+    },
+    {
+      "productKey": "nohut_1kg",
+      "retailer": "ŞOK",
+      "sourceId": "sok_nohut_1kg",
+      "name": "Anadolu Mutfağı Nohut",
+      "matchedName": "anadolu mutfağı nohut 1 kg",
+      "quantity": "1 kg",
+      "regularPrice": 52.9,
+      "displayedPrice": 52.9,
+      "loyaltyPrice": null,
+      "currency": "TRY",
+      "region": null,
+      "observedAt": "2026-12-06T16:21:51Z",
+      "sourceUrl": "https://www.sokmarket.com.tr/anadolu-mutfagi-nohut-1-kg-p-9054",
+      "availability": "page_price_visible",
+      "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
     },
     {
       "productKey": "nohut_1kg",
@@ -34,72 +51,78 @@
       "region": "Kaynak sayfada Kozyatağı Mh. teslimat bölgesi seçiliydi.",
       "observedAt": "2026-12-06T18:45:58+03:00",
       "sourceUrl": "https://www.carrefoursa.com/carrefour-nohut-1-kg-p-30464709",
-      "availability": "page_price_visible",
+      "availability": "stale_last_success",
       "priceNote": "Teslimat bölgesi ve mağazaya göre değişebilir."
     },
     {
       "productKey": "nohut_1kg",
-      "retailer": "Migros / Migroskop",
+      "retailer": "Migros",
       "sourceId": "migroskop_reis_nohut_1kg",
-      "name": "Reis Koçbaşı Nohut 1 kg",
+      "name": "Reis Koçbaşı",
       "matchedName": "reis koçbaşı nohut 1 kg",
       "quantity": "1 kg",
-      "regularPrice": 194.95,
-      "displayedPrice": 144.95,
-      "loyaltyPrice": 144.95,
+      "regularPrice": 300.95,
+      "displayedPrice": 44.95,
+      "loyaltyPrice": 44.95,
       "currency": "TRY",
-      "region": "Migroskop kampanya kataloğu; standart Sanal Market fiyatı olduğu varsayılmamalıdır.",
-      "observedAt": "2026-12-06T18:45:58+03:00",
+      "region": "Migroskop kampanya kataloğu; standart Sanal Market sepetiyle aynı olduğu varsayılmaz",
+      "observedAt": "2026-12-06T16:21:58Z",
       "sourceUrl": "https://migroskop.migros.com.tr/migroskop",
       "availability": "page_price_visible",
-      "priceNote": "194,95 TL standart; 144,95 TL Money fiyatı olarak görüntülendi."
+      "priceNote": "Fiyat sayfanın gösterdiği bölge/kampanya/üyelik koşullarına bağlı olabilir."
     }
   ],
   "sources": [
     {
       "sourceId": "bim_nohut_1kg",
       "retailer": "BİM",
-      "status": "web_observed_seed",
-      "checkedAt": "2026-12-06T18:45:58+03:00"
-    },
-    {
-      "sourceId": "carrefour_nohut_1kg",
-      "retailer": "CarrefourSA",
-      "status": "web_observed_seed",
-      "checkedAt": "2026-12-06T18:45:58+03:00"
-    },
-    {
-      "sourceId": "migroskop_reis_nohut_1kg",
-      "retailer": "Migros / Migroskop",
-      "status": "web_observed_seed",
-      "checkedAt": "2026-12-06T18:45:58+03:00"
+      "status": "ok",
+      "checkedAt": "2026-12-06T16:21:48Z"
     },
     {
       "sourceId": "sok_nohut_1kg",
       "retailer": "ŞOK",
-      "status": "awaiting_first_bot_fetch",
-      "checkedAt": null
+      "status": "ok",
+      "checkedAt": "2026-12-06T16:21:51Z"
+    },
+    {
+      "sourceId": "carrefour_nohut_1kg",
+      "retailer": "CarrefourSA",
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.carrefoursa.com/carrefour-nohut-1-kg-p-30464709",
+      "checkedAt": "2026-12-06T16:21:52Z"
+    },
+    {
+      "sourceId": "migroskop_reis_nohut_1kg",
+      "retailer": "Migros",
+      "status": "ok",
+      "checkedAt": "2026-12-06T16:21:58Z"
     },
     {
       "sourceId": "yemeksepeti_koop_nohut_1kg",
       "retailer": "Yemeksepeti / KOOP Market",
-      "status": "awaiting_first_bot_fetch",
-      "checkedAt": null
+      "status": "failed",
+      "message": "403 Client Error: Forbidden for url: https://www.yemeksepeti.com/shop/z1xy/koop-market-z1xy/category/8b9cf634-8c29-465f-9bc0-d998c09d088c",
+      "checkedAt": "2026-12-06T16:21:59Z"
     }
   ],
   "notConfigured": [
     {
       "retailer": "A101",
-      "reason": "Sabit ve herkese açık ürün-fiyat sayfası henüz doğrulanmadı."
+      "reason": "Bu sürümde sabit, herkese açık ürün-fiyat sayfası doğrulanamadı."
     },
     {
       "retailer": "Getir",
-      "reason": "Ürün ve fiyat bilgisi teslimat adresine göre sunuluyor."
+      "reason": "Ürün/fiyat listesi teslimat adresi ve uygulama bağlamına göre sunuluyor."
     },
     {
       "retailer": "Trendyol Hızlı Market",
-      "reason": "Market ve ürün listesi teslimat bölgesine bağlı."
+      "reason": "Market ve ürün fiyatı seçilen teslimat bölgesine bağlı; genel sayfa ürün sepeti fiyatı vermiyor."
+    },
+    {
+      "retailer": "Yemeksepeti Market (diğer mağazalar)",
+      "reason": "Her mağaza için ayrı, herkese açık mağaza ve kategori sayfası gerekir."
     }
   ],
-  "disclaimer": "Bu başlangıç verileri 6 Aralık 2026 tarihinde herkese açık sayfa metinlerinden gözlemlendi; GitHub botunun ilk başarılı çalıştırması yeni observedAt değerleri üretmelidir. Fiyatlar mağaza, bölge, kampanya ve üyelik koşullarına göre değişebilir. Eski kayıtlar stale_last_success olarak işaretlenir ve canlı diye gösterilmemelidir."
+  "disclaimer": "Fiyatlar herkese açık ürün sayfalarından okunur; mağaza, bölge, kampanya ve üyelik koşullarına göre farklılık gösterebilir. availability=stale_last_success olan kayıtlar yeni fiyat değildir."
 }
