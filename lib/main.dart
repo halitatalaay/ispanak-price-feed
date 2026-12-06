@@ -4320,6 +4320,8 @@ String? _productKeyForIngredient(String ingredientName) {
   }
   if (normalized.contains('tam bugday makarna')) return null;
 
+  if (normalized.contains('beyaz peynir')) return 'peynir';
+  if (normalized.contains('peynir')) return 'peynir';
   if (normalized.contains('nohut')) return 'nohut_1kg';
   if (normalized.contains('kirmizi mercimek')) return 'kirmizi_mercimek_1kg';
   if (normalized.contains('yesil mercimek')) return null;
@@ -4679,9 +4681,46 @@ class _MarketCompareScreenState extends State<MarketCompareScreen> {
           line.value.unit,
         );
         if (packageSize == null || packageSize <= 0) return null;
-        total += (line.value.amount / packageSize) * packagePrice;
+        // Sepette tarifte gereken gramaj değil, satın alınması gereken tam paket sayısı ücretlendirilir.
+        // Aynı ürün birden fazla tarifte geçiyorsa ihtiyaç miktarları önce toplanır.
+        final double requiredAmount = lines.fold<double>(
+          0,
+          (double sum, MapEntry<String, _BasketLine> row) => sum + row.value.amount,
+        );
+        final int packageCount = (requiredAmount / packageSize).ceil();
+        total = packageCount * packagePrice;
+        break;
       }
       return total;
+    }
+
+    String purchasePlanLabel(_MarketFeedPrice item, String productKey) {
+      final List<MapEntry<String, _BasketLine>> lines =
+          basketLinesByProduct[productKey] ?? <MapEntry<String, _BasketLine>>[];
+      if (item.price == null || lines.isEmpty) return '';
+      final double? packageSize =
+          _packageSizeInIngredientUnit(item.quantity, lines.first.value.unit);
+      if (packageSize == null || packageSize <= 0) return '';
+      final double requiredAmount = lines.fold<double>(
+        0,
+        (double sum, MapEntry<String, _BasketLine> row) => sum + row.value.amount,
+      );
+      final int packageCount = (requiredAmount / packageSize).ceil();
+      return 'Satın alınacak: $packageCount × ${item.quantity}';
+    }
+
+    bool isCompatibleProductVariant(_MarketFeedPrice item, String productKey) {
+      final List<MapEntry<String, _BasketLine>> lines =
+          basketLinesByProduct[productKey] ?? <MapEntry<String, _BasketLine>>[];
+      final bool wantsWhiteCheese = lines.any(
+        (line) => _normalizeText(line.key).contains('beyaz peynir'),
+      );
+      if (wantsWhiteCheese) {
+        final String productName = _normalizeText(item.name);
+        return productName.contains('beyaz peynir') &&
+            !productName.contains('taze peynir');
+      }
+      return true;
     }
 
     String formatTl(double value) =>
@@ -4721,7 +4760,8 @@ class _MarketCompareScreenState extends State<MarketCompareScreen> {
     for (final _MarketFeedPrice item in _priceItems) {
       if (item.isCurrent && item.price != null &&
           byRetailer.containsKey(item.retailer) &&
-          basketLinesByProduct.containsKey(item.productKey)) {
+          basketLinesByProduct.containsKey(item.productKey) &&
+          isCompatibleProductVariant(item, item.productKey)) {
         final double? candidateCost =
             requiredAmountCost(item, item.productKey);
         if (candidateCost == null) continue;
@@ -4990,6 +5030,10 @@ class _MarketCompareScreenState extends State<MarketCompareScreen> {
                                 'En ucuz: ${prices.first.key} · ${formatTl(cheapestItem.price!)} / ${cheapestItem.quantity}',
                                 style: const TextStyle(color: forest, fontSize: 10, fontWeight: FontWeight.w900),
                               ),
+                              Text(
+                                purchasePlanLabel(cheapestItem, productKey),
+                                style: const TextStyle(color: ink, fontSize: 9, fontWeight: FontWeight.w800),
+                              ),
                               if (unitLabel.isNotEmpty)
                                 Text(
                                   unitLabel,
@@ -5009,7 +5053,7 @@ class _MarketCompareScreenState extends State<MarketCompareScreen> {
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  'Her market için aynı ${commonProductKeys.length} ürün ve aynı ihtiyaç miktarları hesaplandı.',
+                  'Her markette tarif ihtiyacını karşılayan tam paket sayısı ve gerçek paket fiyatı hesaplandı.',
                   style: const TextStyle(color: muted, fontSize: 9, height: 1.4),
                 ),
                 ...fairRetailerTotals.asMap().entries.map((indexed) {
@@ -5059,7 +5103,7 @@ class _MarketCompareScreenState extends State<MarketCompareScreen> {
                 }),
                 const SizedBox(height: 7),
                 const Text(
-                  'Toplamlar, aynı ihtiyaç miktarının paket fiyatından orantılı hesaplanan maliyetidir; kasada tam paket satın alınırsa ödenecek tutar farklı olabilir. Yalnızca yedi markette de fiyatı bulunan ürünler sıralamaya girer.',
+                  'Toplamlar, tarif ihtiyacını karşılamak için alınması gereken tam paketlerin gerçek fiyatlarıyla hesaplanır. Paket gramajları marketler arasında farklı olabilir; ürün türü eşleşmeyen kayıtlar karşılaştırmaya alınmaz. Yalnızca yedi markette de fiyatı bulunan ürünler sıralamaya girer.',
                   style: TextStyle(color: muted, fontSize: 9, height: 1.5),
                 ),
               ],
